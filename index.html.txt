@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Naturaleza – Tienda de Miel</title>
+
+    <style>
+        /* ====== ESTILO GENERAL ====== */
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            color: #3a3a3a;
+            background: #faf8f2;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+        }
+
+        /* ====== HEADER ====== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #c69202;
+        }
+
+        header nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #4a4a4a;
+            font-weight: 500;
+        }
+
+        .cart-btn {
+            background: #c69202;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* ====== HERO ====== */
+        .hero {
+            height: 70vh;
+            background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1600")
+                center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        .btn {
+            background: #c69202;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #a77d00;
+        }
+
+        /* ====== PRODUCTOS ====== */
+        .productos {
+            padding: 70px 40px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card button {
+            background: #c69202;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            color: white;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* ====== SECCIONES ====== */
+        .nosotros, .contacto {
+            padding: 50px;
+            text-align: center;
+        }
+
+        /* ====== CARRITO ====== */
+        .cart-panel {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            width: 300px;
+            height: 100%;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: 0.4s;
+            z-index: 999;
+        }
+
+        .cart-panel.open {
+            right: 0;
+        }
+
+        .cart-panel ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cart-panel li {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            background: #c69202;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🍯 Dulce Naturaleza</div>
+    <nav>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+        🛒 <span id="cart-count">0</span>
+    </button>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>La mejor miel 100% natural</h1>
+        <p>Cosechada responsablemente, directamente del apicultor.</p>
+        <a href="#productos" class="btn">Ver productos</a>
+    </div>
+</section>
+
+<section id="productos" class="productos">
+    <h2>Nuestros Productos</h2>
+    <div class="grid" id="product-list"></div>
+</section>
+
+<section id="nosotros" class="nosotros">
+    <h2>Sobre Nosotros</h2>
+    <p>
+        Somos una empresa familiar dedicada a la apicultura sostenible desde hace más de 20 años.
+    </p>
+</section>
+
+<section id="contacto" class="contacto">
+    <h2>Contacto</h2>
+    <p>¿Tienes preguntas o deseas comprar al por mayor?</p>
+    <a href="mailto:info@dulcenaturaleza.com" class="btn">Enviar correo</a>
+</section>
+
+<!-- CARRITO LATERAL -->
+<div class="cart-panel" id="cart-panel">
+    <h3>Tu carrito 🛒</h3>
+    <ul id="cart-items"></ul>
+    <p class="total">Total: $<span id="cart-total">0.00</span></p>
+    <button class="btn" onclick="clearCart()">Vaciar carrito</button>
+</div>
+
+<footer>
+    © 2025 Dulce Naturaleza – Todos los derechos reservados
+</footer>
+
+<script>
+    // Lista de productos
+    const products = [
+        { id: 1, name: "Miel Pura 500g", price: 8.50, img: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=800" },
+        { id: 2, name: "Polen de Abeja 250g", price: 6.00, img: "https://images.unsplash.com/photo-1502741338009-cac2772e18bc?w=800" },
+        { id: 3, name: "Jalea Real 100g", price: 12.00, img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=800" }
+    ];
+
+    // Renderizar productos
+    const productList = document.getElementById("product-list");
+    products.forEach(p => {
+        productList.innerHTML += `
+            <div class="card">
+                <img src="${p.img}">
+                <h3>${p.name}</h3>
+                <p>$${p.price.toFixed(2)}</p>
+                <button onclick="addToCart(${p.id})">Añadir al carrito</button>
+            </div>
+        `;
+    });
+
+    // Carrito
+    let cart = [];
+
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        cart.push(product);
+        updateCart();
+    }
+
+    function updateCart() {
+        document.getElementById("cart-count").textContent = cart.length;
+
+        const cartItems = document.getElementById("cart-items");
+        cartItems.innerHTML = "";
+
+        cart.forEach((item, index) => {
+            cartItems.innerHTML += `
+                <li>
+                    ${item.name} - $${item.price.toFixed(2)}
+                    <button onclick="removeFromCart(${index})" style="float:right">❌</button>
+                </li>
+            `;
+        });
+
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        document.getElementById("cart-total").textContent = total.toFixed(2);
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+    }
+
+    function clearCart() {
+        cart = [];
+        updateCart();
+    }
+
+    function toggleCart() {
+        document.getElementById("cart-panel").classList.toggle("open");
+    }
+</script>
+
+</body>
+</html>
